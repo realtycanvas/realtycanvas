@@ -12,6 +12,8 @@ export async function POST(req: NextRequest) {
   const fileName = `${uuidv4()}.${ext}`;
   await ensureUploadDir();
   const buffer = new Uint8Array(await file.arrayBuffer());
-  await fs.writeFile(path.join(getUploadDir(), fileName), buffer);
+  // turbopackIgnore: see getUploadDir() in lib/upload.ts - the destination is
+  // environment-driven and outside the project in production.
+  await fs.writeFile(path.join(/*turbopackIgnore: true*/ getUploadDir(), fileName), buffer);
   return NextResponse.json({ url: getFileUrl(fileName) });
 }
