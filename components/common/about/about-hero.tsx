@@ -26,14 +26,15 @@ export default function AboutHero() {
 
             {/* Main Heading */}
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
-              Paint Your Own Paradise
+              About Realty Canvas: Real Estate Guidance in Gurgaon
             </h1>
 
             {/* Description */}
             <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              Realty Canvas is your trusted real estate marketplace in Gurgaon, helping homebuyers, business owners, and
-              investors discover properties they'll truly love backed by local insights, personalized recommendations,
-              and transparent guidance every step of the way.
+              Realty Canvas helps homebuyers, business owners and investors explore residential and commercial property
+              opportunities in Gurgaon and the wider NCR region. We bring together project information, local market
+              understanding and personalised guidance to help clients compare options and make informed property
+              decisions.
             </p>
           </motion.div>
         </div>

@@ -7,7 +7,7 @@ import { useSearchParams } from 'next/navigation';
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { mapTypeToProjectTag, priceRanges, projectCategories, projectStatuses } from '@/lib/project-search-config';
 
-interface Project {
+export interface ListingProject {
   id: string;
   slug: string;
   title: string;
@@ -26,7 +26,7 @@ interface Project {
   createdAt: string;
 }
 
-interface Pagination {
+export interface ListingPagination {
   page: number;
   limit: number;
   totalCount: number;
@@ -35,6 +35,9 @@ interface Pagination {
   hasPrevious: boolean;
 }
 
+type Project = ListingProject;
+type Pagination = ListingPagination;
+
 interface User {
   email: string;
   role: string;
@@ -42,6 +45,11 @@ interface User {
 
 interface ProjectsListingClientProps {
   user?: User | null;
+  /** First page of projects rendered on the server. When present the component
+   *  shows them straight away and skips its own initial fetch, so the cards and
+   *  their links are in the server HTML instead of appearing after hydration. */
+  initialProjects?: ListingProject[] | null;
+  initialPagination?: ListingPagination | null;
 }
 
 interface FilterState {
@@ -54,7 +62,20 @@ interface FilterState {
   maxPrice: string;
 }
 
-export default function ProjectsListingClient({ user }: ProjectsListingClientProps) {
+const DEFAULT_PAGINATION: ListingPagination = {
+  page: 1,
+  limit: 10,
+  totalCount: 0,
+  totalPages: 0,
+  hasMore: false,
+  hasPrevious: false,
+};
+
+export default function ProjectsListingClient({
+  user,
+  initialProjects = null,
+  initialPagination = null,
+}: ProjectsListingClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -64,17 +85,12 @@ export default function ProjectsListingClient({ user }: ProjectsListingClientPro
   const minPriceParam = searchParams.get('minPrice') || '';
   const maxPriceParam = searchParams.get('maxPrice') || '';
 
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
+  const seeded = Boolean(initialProjects && initialProjects.length > 0);
+
+  const [projects, setProjects] = useState<Project[]>(initialProjects ?? []);
+  const [loading, setLoading] = useState(!seeded);
   const [loadingMore, setLoadingMore] = useState(false);
-  const [pagination, setPagination] = useState<Pagination>({
-    page: 1,
-    limit: 10,
-    totalCount: 0,
-    totalPages: 0,
-    hasMore: false,
-    hasPrevious: false,
-  });
+  const [pagination, setPagination] = useState<Pagination>(initialPagination ?? DEFAULT_PAGINATION);
 
   const statusFromUrl = searchParams.get('status') || 'ALL';
   const normalizedStatus = statusFromUrl === 'UNDER_CONSTRUCTION' || statusFromUrl === 'READY' ? statusFromUrl : 'ALL';
@@ -153,7 +169,16 @@ export default function ProjectsListingClient({ user }: ProjectsListingClientPro
     [filters, pagination.limit]
   );
 
+  // When the server already supplied the first page for these exact filters,
+  // skip the first client fetch so the server-rendered cards are not replaced
+  // by a spinner on hydration. Every later filter change still refetches.
+  const skipInitialFetchRef = useRef(seeded);
+
   useEffect(() => {
+    if (skipInitialFetchRef.current) {
+      skipInitialFetchRef.current = false;
+      return;
+    }
     fetchProjects(1);
   }, [filters, fetchProjects]);
 
@@ -246,10 +271,18 @@ export default function ProjectsListingClient({ user }: ProjectsListingClientPro
     <div className="min-h-screen mt-4 md:mt-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Search */}
+        <p className="mb-4 text-sm text-gray-600">
+          Search by project name, sector, locality or developer. You can also narrow your options by property category,
+          project status and budget below.
+        </p>
         <div className="w-full flex flex-col md:flex-row md:justify-between md:items-center gap-4">
+          <label htmlFor="project-search" className="sr-only">
+            Search projects by name, sector, locality or developer
+          </label>
           <input
+            id="project-search"
             type="text"
-            placeholder="Search projects..."
+            placeholder="Search by project, sector, locality or developer"
             value={filters.search}
             onChange={(e) => handleFilterChange('search', e.target.value)}
             className="w-full max-w-md px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-yellow-500"
@@ -267,7 +300,7 @@ export default function ProjectsListingClient({ user }: ProjectsListingClientPro
         {/* Filters */}
         <div className="mt-10">
           <div className="mb-4">
-            <h2 className="text-lg font-semibold text-gray-800">Filters</h2>
+            <h2 className="text-lg font-semibold text-gray-800">Filter Gurgaon Projects</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
@@ -408,7 +441,13 @@ export default function ProjectsListingClient({ user }: ProjectsListingClientPro
               </>
             ) : (
               <div className="text-center pb-12 pt-20 md:pt-32">
-                <p className="text-gray-600 text-lg mb-4">No projects found matching your filters</p>
+                <p className="text-gray-600 text-lg mb-4 max-w-xl mx-auto">
+                  No matching projects found. Try a different location, property type or budget range, or{' '}
+                  <Link href="/contact" className="font-medium text-brand-primary hover:underline">
+                    contact Realty Canvas
+                  </Link>{' '}
+                  for assistance with your search.
+                </p>
                 <button
                   onClick={clearFilters}
                   className="px-6 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600 transition-colors cursor-pointer"

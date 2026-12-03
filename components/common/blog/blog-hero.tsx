@@ -26,13 +26,15 @@ export default function BlogHero() {
 
             {/* Main Heading */}
             <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
-              Real Estate Insights & News
+              Gurgaon Real Estate Insights, Market Analysis &amp; Buyer Guides
             </h1>
 
             {/* Description */}
             <p className="text-sm sm:text-lg lg:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              Stay ahead of the market with expert analysis, investment strategies, and the latest trends in real
-              estate.
+              Make more informed property decisions with Realty Canvas insights on the Gurgaon and NCR real estate
+              market. Explore locality guides, residential and commercial project analysis, infrastructure updates,
+              buyer checklists and investment considerations. Our aim is to explain the factors behind a property
+              decision&mdash;not simply report market headlines.
             </p>
           </motion.div>
         </div>

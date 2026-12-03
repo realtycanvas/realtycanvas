@@ -31,7 +31,7 @@ const globalSchema = {
       },
       image: `${BASE_URL}/logo/logo-white.webp`,
       description:
-        'Realty Canvas is a Gurugram-based real estate advisory specialising in verified residential and commercial projects across Gurgaon and NCR.',
+        'Realty Canvas is a Gurugram-based real estate advisory and property discovery service helping buyers and investors explore residential and commercial property in Gurgaon and the wider NCR region.',
       telephone: '+919555562626',
       email: 'sales@realtycanvas.in',
       address: {
@@ -59,7 +59,7 @@ const globalSchema = {
       url: BASE_URL,
       name: 'Realty Canvas',
       description:
-        'Find premium residential and commercial real estate projects in Gurugram with verified listings and expert guidance.',
+        'Explore residential and commercial real estate projects in Gurgaon and Gurugram with project information, location insights and personalised property guidance.',
       publisher: { '@id': `${BASE_URL}/#organization` },
       potentialAction: {
         '@type': 'SearchAction',

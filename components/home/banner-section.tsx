@@ -12,7 +12,7 @@ const BannerSection = () => {
       >
         <Image
           src="/banner/outlook-feature.webp"
-          alt="Banner"
+          alt="Outlook India feature: senior living is emerging as India's next big real estate opportunity"
           width={1920}
           height={600}
           className="w-full h-auto object-cover"

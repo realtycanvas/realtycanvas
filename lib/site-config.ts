@@ -6,6 +6,9 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.realtycanvas.i
 export const siteConfig = {
   siteUrl,
   siteName: 'Realty Canvas',
+  // Single accurate core description, used sitewide. "Verified" and
+  // "RERA-verified" were removed: the SEO brief forbids claiming verification
+  // without a repeatable verification process and evidence.
   description:
-    'Realty Canvas helps you discover verified luxury residential and commercial real estate projects in Gurgaon - with RERA-verified listings, expert guidance, transparent pricing, and data-backed investment insights.',
+    'Realty Canvas is a real estate advisory and property discovery service in Gurgaon, helping buyers and investors explore residential and commercial projects with project information, location insights and personalised guidance.',
 } as const;

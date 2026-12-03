@@ -8,9 +8,36 @@ import JsonLd from '@/components/common/JsonLd';
 import FeaturedPost from '@/components/common/blog/feaatured-post';
 import BlogListInfinite from '@/components/common/blog/blog-list-infinite';
 
+// Copy source: "Realty Canvas Page-wise SEO Content Replacement & Developer
+// Brief" (1 December 2026), section 6 - Blog index.
+const BLOG_TITLE = 'Gurgaon Real Estate Insights & Property Guides | Realty Canvas';
+const BLOG_DESCRIPTION =
+  'Explore Gurgaon real estate market insights, property investment guides, locality analysis and residential and commercial property updates.';
+
 export const metadata: Metadata = {
-  title: 'Blog | RealtyCanvas',
-  description: 'Real estate insights, market trends, and expert advice from RealtyCanvas.',
+  title: BLOG_TITLE,
+  description: BLOG_DESCRIPTION,
+  keywords: [
+    'Gurgaon real estate market insights',
+    'Gurgaon property news',
+    'property investment guides',
+    'Gurgaon locality guides',
+  ],
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_BASE_URL || 'https://www.realtycanvas.in'}/blog`,
+  },
+  openGraph: {
+    title: BLOG_TITLE,
+    description: BLOG_DESCRIPTION,
+    url: `${process.env.NEXT_PUBLIC_BASE_URL || 'https://www.realtycanvas.in'}/blog`,
+    siteName: 'Realty Canvas',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: BLOG_TITLE,
+    description: BLOG_DESCRIPTION,
+  },
 };
 
 async function getFeaturedPosts(): Promise<BlogPostPreview[]> {
@@ -70,20 +97,30 @@ export default async function BlogPage({
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Reality Canvas Blog',
-    description: 'Real estate insights, market trends, and expert advice from RealtyCanvas.',
+    name: 'Realty Canvas Blog',
+    description: BLOG_DESCRIPTION,
     url: `${baseUrl}/blog`,
     isPartOf: {
       '@type': 'WebSite',
-      name: 'Reality Canvas',
+      name: 'Realty Canvas',
       url: baseUrl,
     },
+  };
+
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${baseUrl}/blog` },
+    ],
   };
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 pt-20">
       <Breadcrumb items={[{ label: 'Blog' }]} />
       <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbLd} />
       {/* Hero Section */}
       <BlogHero />
 
@@ -93,10 +130,10 @@ export default async function BlogPage({
           <section className="mb-12 sm:mb-20">
             <div className="text-center mb-8 sm:mb-12">
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">
-                Featured Stories
+                Featured Gurgaon Property Research &amp; Guides
               </h2>
               <p className="text-sm sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                Don't miss these hand-picked articles from our editorial team
+                Hand-picked analysis and buyer guides from the Realty Canvas editorial team.
               </p>
             </div>
 
@@ -110,6 +147,9 @@ export default async function BlogPage({
 
         {/* All Posts Section */}
         <section>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6 sm:mb-8">
+            Latest Real Estate Articles
+          </h2>
           {posts.length === 0 ? (
             <div className="text-center py-20">
               <div className="max-w-md mx-auto">

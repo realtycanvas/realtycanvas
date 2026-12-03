@@ -22,6 +22,9 @@ interface LeadFormProps {
   onSuccess?: () => void;
   onCancel?: () => void;
   showCancelButton?: boolean;
+  /** Submit-button label. Lets each placement use a CTA that matches its own
+   *  heading instead of the generic default. */
+  submitLabel?: string;
   defaultValues?: {
     propertyType?: 'COMMERCIAL' | 'RESIDENTIAL' | '';
     city?: string;
@@ -32,7 +35,13 @@ interface LeadFormProps {
   };
 }
 
-export default function LeadForm({ onSuccess, onCancel, showCancelButton = true, defaultValues }: LeadFormProps) {
+export default function LeadForm({
+  onSuccess,
+  onCancel,
+  showCancelButton = true,
+  submitLabel = 'Get Details',
+  defaultValues,
+}: LeadFormProps) {
   const [formData, setFormData] = useState<FormData>({
     name: '',
     phone: '',
@@ -261,7 +270,7 @@ export default function LeadForm({ onSuccess, onCancel, showCancelButton = true,
           disabled={isSubmitting}
           className="flex-1 h-10 roounded text-sm bg-brand-primary hover:bg-brand-primary/80 text-black cursor-pointer"
         >
-          {isSubmitting ? 'Submitting...' : 'Get Details'}
+          {isSubmitting ? 'Submitting...' : submitLabel}
         </Button>
       </div>
     </form>

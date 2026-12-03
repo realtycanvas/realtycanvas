@@ -19,7 +19,8 @@ const EnquirySection = () => {
           className="w-full"
         >
           <h2 className="text-xl sm:text-4xl md:text-5xl font-bold text-[#0B1A3D] dark:text-white mb-8 leading-tight">
-            Ready to Start <span className="text-[#FDB022]">Your Journey?</span>
+            Looking for Property in Gurgaon?{' '}
+            <span className="text-[#FDB022]">Let&apos;s Shortlist the Right Options</span>
           </h2>
         </motion.div>
         <div className="flex flex-col lg:flex-row lg:gap-32 gap-10 items-start lg:items-start justify-center">
@@ -32,8 +33,8 @@ const EnquirySection = () => {
             className="w-full"
           >
             <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">
-              Whether you're looking to buy, sell, or invest, our team of experts is here to guide you every step of the
-              way. Fill out the form, and we'll get back to you shortly.
+              Share your property type, preferred city, budget and purchase timeline. A Realty Canvas advisor can help
+              you explore relevant residential or commercial opportunities and guide you through the next steps.
             </p>
 
             <div className="space-y-6">
@@ -84,7 +85,7 @@ const EnquirySection = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="w-full lg:w-full bg-white  p-8 rounded shadow "
           >
-            <LeadForm showCancelButton={false} />
+            <LeadForm showCancelButton={false} submitLabel="Get Property Recommendations" />
           </motion.div>
         </div>
       </div>

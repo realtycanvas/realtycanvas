@@ -148,13 +148,14 @@ export default function PodcastSection() {
             </div>
 
             <h2 className="text-xl sm:text-4xl md:text-5xl font-bold text-[#0B1A3D] dark:text-white mb-6 leading-tight">
-              Realty Canvas <br />
-              <span className="text-[#FDB022]">Insights Podcast</span>
+              Realty Canvas Insights: <br />
+              <span className="text-[#FDB022]">Gurgaon Property Market &amp; Investment Conversations</span>
             </h2>
 
             <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-md">
-              Join us as we dive deep into the world of real estate, design trends, and market analysis. Expert
-              interviews, tips for buyers and sellers, and the latest industry news.
+              Explore conversations and practical insights on Gurgaon&apos;s residential and commercial real estate
+              market, property selection, emerging locations and buyer considerations. Watch or listen to understand the
+              factors that matter before shortlisting a property.
             </p>
 
             <div className="flex flex-wrap gap-4">

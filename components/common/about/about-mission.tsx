@@ -22,7 +22,7 @@ export default function AboutMission() {
       ),
       title: 'Integrity',
       description:
-        'We conduct every transaction with complete transparency and honesty, providing accurate information about projects, payment plans, and future benefits-no surprises, no hidden details.',
+        'We communicate project information clearly, distinguish verified facts from estimates and encourage clients to review relevant documents before making a property decision.',
     },
     {
       icon: (
@@ -32,7 +32,7 @@ export default function AboutMission() {
       ),
       title: 'Innovation',
       description:
-        'We leverage technology, local insights, and map overlays showing commute times, schools, restaurants, and business to give you a deeper understanding of properties and neighborhoods across Gurgaon',
+        'We use digital tools, market information and location research to make it easier to compare properties and understand the neighbourhood around a project.',
     },
     {
       icon: (
@@ -47,7 +47,7 @@ export default function AboutMission() {
       ),
       title: 'Community',
       description:
-        'We believe in building connections, not just closing deals. Our platform brings together insights sourced directly from locals, helping you understand the community before you commit.',
+        'We recognise that a property is part of a wider neighbourhood. Local connectivity, everyday facilities and community context are important parts of the decision.',
     },
     {
       icon: (
@@ -62,7 +62,7 @@ export default function AboutMission() {
       ),
       title: 'Excellence',
       description:
-        "We follow the 3 O's philosophy-Observe what you need, Operate in ways that add value to your time, and maintain our Objective of serving you through closing and beyond.",
+        'We aim to provide responsive communication, relevant shortlists and practical assistance throughout the property discovery process.',
     },
   ];
 
@@ -106,9 +106,9 @@ export default function AboutMission() {
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white">Our Mission</h3>
               </div>
               <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-                To transform real estate decisions by connecting people with properties that match their vision-through
-                personalized insights, transparent information, and unwavering support. We make property ownership
-                accessible, clear, and rewarding for homebuyers, investors, and businesses across Gurgaon
+                Our mission is to make property discovery more informed and straightforward. We work to connect buyers
+                and investors with relevant residential and commercial opportunities through personalised
+                recommendations, useful project information and transparent communication.
               </p>
             </motion.div>
 
@@ -138,9 +138,8 @@ export default function AboutMission() {
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white">Our Vision</h3>
               </div>
               <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-                To be the leading real estate partner in Gurgaon, setting new standards for client-first service,
-                community-focused development, and data-driven property solutions. We envision a future where every
-                client finds not just a property, but a place where life truly unfolds.
+                Our vision is to become a trusted real estate advisory and property discovery partner in Gurgaon and the
+                NCR region, recognised for local market understanding, responsible guidance and a client-first approach.
               </p>
             </motion.div>
           </div>

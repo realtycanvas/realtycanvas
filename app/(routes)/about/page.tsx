@@ -7,21 +7,20 @@ import AboutMission from '@/components/common/about/about-mission';
 import AboutContact from '@/components/common/about/about-contact';
 
 export const metadata: Metadata = {
-  title: 'About Realty Canvas | Trusted Real Estate Channel Partner in Gurgaon',
+  title: 'About Realty Canvas | Gurgaon Real Estate Advisory',
   description:
-    'Learn how Realty Canvas helps homebuyers and investors discover verified residential and commercial properties in Gurgaon through transparent advisory, local expertise, and market-driven insights.',
+    'Learn about Realty Canvas, a Gurgaon real estate advisory helping buyers explore residential and commercial property with local insights and clear guidance.',
   keywords: [
+    'real estate advisory company in Gurgaon',
+    'Gurgaon property consultant',
+    'real estate company Gurugram',
+    'property advisory services',
     'Realty Canvas Gurgaon',
-    'real estate channel partner',
-    'verified listings',
-    'transparency',
-    'innovation',
-    'community building',
   ],
   openGraph: {
-    title: 'About Realty Canvas | Trusted Real Estate Channel Partner in Gurgaon',
+    title: 'About Realty Canvas | Gurgaon Real Estate Advisory',
     description:
-      'Learn how Realty Canvas helps homebuyers and investors discover verified residential and commercial properties in Gurgaon through transparent advisory, local expertise, and market-driven insights.',
+      'Learn about Realty Canvas, a Gurgaon real estate advisory helping buyers explore residential and commercial property with local insights and clear guidance.',
     type: 'website',
     url: (process.env.NEXT_PUBLIC_BASE_URL || 'https://www.realtycanvas.in') + '/about',
     siteName: 'Realty Canvas',
@@ -29,9 +28,9 @@ export const metadata: Metadata = {
   alternates: { canonical: (process.env.NEXT_PUBLIC_BASE_URL || 'https://www.realtycanvas.in') + '/about' },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Realty Canvas | Trusted Real Estate Channel Partner in Gurgaon',
+    title: 'About Realty Canvas | Gurgaon Real Estate Advisory',
     description:
-      'Learn how Realty Canvas helps homebuyers and investors discover verified residential and commercial properties in Gurgaon through transparent advisory, local expertise, and market-driven insights.',
+      'Learn about Realty Canvas, a Gurgaon real estate advisory helping buyers explore residential and commercial property with local insights and clear guidance.',
   },
   robots: { index: true, follow: true },
 };

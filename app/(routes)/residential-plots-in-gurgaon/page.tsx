@@ -2,10 +2,13 @@ import { Metadata } from 'next';
 import Breadcrumb from '@/components/ui/breadcrumb';
 import PlotsGuideClient from './plots-guide-client';
 
+// "Verified listings" removed per the SEO brief: it forbids claiming
+// verification without a repeatable verification process and evidence.
 export const metadata: Metadata = {
-  title: 'Residential Plots in Gurgaon – Sector Maps & Premium Locations (2026)',
+  title: 'Residential Plots in Gurgaon | Sector Maps & Locations | Realty Canvas',
   description:
-    'Explore sector maps and premium residential plot locations in Gurgaon 2026. DLF Phases, Sushant Lok, South City, Emaar Emerald Hills, Nirvana Country and more - verified listings with expert guidance.',
+    'Explore residential plot locations in Gurgaon by sector, including DLF Phases, Sushant Lok, South City, Emaar Emerald Hills and Nirvana Country, with buyer guidance from Realty Canvas.',
+  keywords: ['residential plots Gurgaon', 'plots for sale Gurgaon', 'residential plot investment Gurgaon'],
   alternates: {
     canonical: 'https://www.realtycanvas.in/residential-plots-in-gurgaon',
   },

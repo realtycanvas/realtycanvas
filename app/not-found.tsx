@@ -43,7 +43,7 @@ export default function NotFound() {
               Commercial & Residential Real estate projects
             </div>
             <div className="rounded border border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/60 px-4 py-3">
-              Verified Listings
+              Location &amp; Market Research
             </div>
           </div>
         </div>
@@ -55,8 +55,8 @@ export default function NotFound() {
               <div className="text-white/70 text-sm font-semibold uppercase tracking-[0.3em]">404</div>
               <div className="mt-4 text-5xl sm:text-6xl font-bold text-white">Lost in Gurgaon?</div>
               <p className="mt-4 text-white/70 text-base">
-                Our team curates premium projects with transparent pricing and verified details. Let’s get you back on
-                track.
+                Our team shortlists relevant projects and explains the price, location and registration details you
+                should check. Let’s get you back on track.
               </p>
               <div className="mt-6 flex items-center gap-3">
                 <span className="inline-flex items-center justify-center h-10 w-10 rounded-full bg-white/10 text-white text-sm font-semibold">

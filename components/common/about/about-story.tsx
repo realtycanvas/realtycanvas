@@ -63,28 +63,35 @@ export default function AboutStory() {
           >
             <div className="space-y-4">
               <h2 className="text-4xl md:text-5xl font-bold text-[#0B1A3D] dark:text-white mb-6 leading-tight">
-                Building Dreams <br />
+                Our Journey in <br />
                 <span className="bg-linear-to-r from-brand-primary to-brand-primary bg-clip-text text-transparent">
-                  Since 2017
+                  Gurgaon Real Estate
                 </span>
               </h2>
             </div>
 
             <div className="space-y-6 text-gray-600 dark:text-gray-300 leading-relaxed">
               <p>
-                Realty Canvas began with a clear purpose: to bridge the gap between what clients need and what
-                traditional real estate offers. We're not just here to list properties-we're here to help you find a
-                home that feels like home.
+                Since 2017, Realty Canvas has focused on helping clients navigate property decisions with clearer
+                information and personalised assistance. Real estate choices involve more than selecting a building:
+                location, developer track record, project documentation, total cost, connectivity and the buyer&apos;s
+                long-term requirements all matter.
               </p>
               <p>
-                What started as a commitment to integrity and transparency has grown into a comprehensive real estate
-                solution serving Gurgaon We specialize in residential and commercial property acquisition and
-                investment, guided by three core principles: Fidelity, Integrity, and Solidity.
+                Our approach is to understand each client&apos;s priorities, identify relevant opportunities and support
+                a more informed shortlisting process across residential and commercial property in Gurgaon and the wider
+                NCR region.
               </p>
               <p>
-                Today, we continue to uncover the finest opportunities for our clients, helping them make sensible and
-                prudent decisions with complete confidence. Every recommendation we make is rooted in accurate
-                information, local expertise, and a genuine commitment to your goals.
+                Ready to start?{' '}
+                <Link href="/projects" className="font-medium text-brand-primary hover:underline">
+                  Explore current property opportunities
+                </Link>{' '}
+                or{' '}
+                <Link href="/contact" className="font-medium text-brand-primary hover:underline">
+                  contact Realty Canvas
+                </Link>{' '}
+                to discuss your requirements.
               </p>
             </div>
 
@@ -101,7 +108,7 @@ export default function AboutStory() {
             <div className="relative rounded-2xl overflow-hidden">
               <Image
                 src="/about/building2.webp"
-                alt="Realty Canvas Building"
+                alt="High-rise residential development in Gurgaon"
                 width={100000}
                 height={100000}
                 className="w-full h-150 object-cover"

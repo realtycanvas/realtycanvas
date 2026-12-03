@@ -22,7 +22,8 @@ export default async function LatestBlogsSection() {
               </span>
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              Market insights, micromarket breakdowns, and buyer guides from Realty Canvas.
+              Gurgaon real estate insights and buyer guides from Realty Canvas: locality analysis, market updates and
+              practical checklists for residential and commercial property decisions.
             </p>
           </div>
           <ViewAllLink href="/blog" />

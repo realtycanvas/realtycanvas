@@ -22,7 +22,11 @@ const { siteUrl, siteName } = siteConfig;
 // ─────────────────────────────────────────────
 const KEY_PAGES: { label: string; path: string; desc: string }[] = [
   { label: 'Home', path: '/', desc: 'Overview of Realty Canvas and featured Gurgaon properties.' },
-  { label: 'Projects', path: '/projects', desc: 'Browse all verified residential and commercial projects.' },
+  {
+    label: 'Projects',
+    path: '/projects',
+    desc: 'Browse residential and commercial real estate projects in Gurgaon by location, type, configuration and status.',
+  },
   {
     label: 'Residential Plots in Gurgaon',
     path: '/residential-plots-in-gurgaon',
@@ -33,7 +37,11 @@ const KEY_PAGES: { label: string; path: string; desc: string }[] = [
     path: '/vedic-city-goa',
     desc: 'Anandam villa plots in North Goa - 46-acre development, 240-300 sq. yd. plots, ₹58 Lakh onwards, 20 mins from MOPA Airport.',
   },
-  { label: 'Insights (Blog)', path: '/blog', desc: 'Market analysis, investment tips and property guides.' },
+  {
+    label: 'Insights (Blog)',
+    path: '/blog',
+    desc: 'Gurgaon real estate market insights, locality guides and buyer checklists.',
+  },
   { label: 'About', path: '/about', desc: 'Who Realty Canvas is and how we work.' },
   { label: 'Contact', path: '/contact', desc: 'Get in touch for enquiries and site visits.' },
 ];

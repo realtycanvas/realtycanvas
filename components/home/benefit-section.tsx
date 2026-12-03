@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import SmartImage from '../ui/SmartImage';
 import { benefits } from '@/data/benefit.data';
 
@@ -15,12 +16,23 @@ const BenefitSection = () => {
                 Why RealtyCanvas Stands Apart:
               </span>
               <h2 className="text-xl sm:text-4xl md:text-5xl font-bold text-gray-900">
-                Benefits of
+                Why Choose Realty Canvas for
                 <span className="bg-linear-to-r from-brand-primary to-brand-primary bg-clip-text text-transparent">
                   {' '}
-                  Choosing Us
+                  Property in Gurgaon?
                 </span>
               </h2>
+              <p className="text-gray-600">
+                Start by{' '}
+                <Link href="/projects" className="font-medium text-brand-primary hover:underline">
+                  exploring residential and commercial projects in Gurgaon
+                </Link>
+                , or{' '}
+                <Link href="/contact" className="font-medium text-brand-primary hover:underline">
+                  contact Realty Canvas
+                </Link>{' '}
+                to talk through your requirements.
+              </p>
             </div>
 
             <div className="space-y-6">
@@ -41,7 +53,7 @@ const BenefitSection = () => {
             <div className="relative w-full h-full overflow-hidden">
               <SmartImage
                 src="/home/bannernew.webp"
-                alt="Real Estate Benefits"
+                alt="Residential apartment towers in Gurgaon"
                 fill={true}
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 380px, 380px"

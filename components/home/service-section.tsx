@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { services } from '@/data/services';
 
 export default function ServicesSection() {
@@ -12,14 +13,18 @@ export default function ServicesSection() {
       <div className="max-w-7xl mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            How We Make
+            A Clearer Way to
             <span className="bg-linear-to-r from-brand-primary to-brand-primary bg-clip-text text-transparent">
               {' '}
-              Property Purchase Simple
+              Find Property in Gurgaon
             </span>
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            Experience unparalleled service with our comprehensive suite of real estate solutions
+            From understanding your requirements to coordinating the next steps, here is how Realty Canvas helps you{' '}
+            <Link href="/projects" className="font-medium text-brand-primary hover:underline">
+              explore residential and commercial projects in Gurgaon
+            </Link>
+            .
           </p>
         </div>
 

@@ -311,12 +311,25 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.realtycanvas.in';
   const projectUrl = project.seo?.canonicalUrl || `${baseUrl}/projects/${project.slug}`;
 
+  // Fallback title/description patterns come from the SEO brief's mandatory
+  // project-page metadata pattern (section 8), so a project with no per-project
+  // SEO override still gets a unique, intent-matched title instead of a
+  // template that only swaps the project name. A per-project `seo.metaTitle` or
+  // `seoTitle` set in the admin always wins.
+  const placeLabel = project.locality || project.city || 'Gurugram';
+  const isCommercial = project.category?.toUpperCase().includes('COMMERCIAL');
+
   const title =
     project.seo?.metaTitle ||
     project.seoTitle ||
-    `${project.title} | ${project.locality || project.city || 'Gurugram'} | RealtyCanvas`;
+    (isCommercial
+      ? `${project.title} in ${placeLabel}, Gurgaon | Commercial Project Details`
+      : `${project.title} in ${placeLabel}, Gurgaon | Price & Details`);
 
-  const description = project.seo?.metaDescription || project.seoDescription || project.description;
+  const description =
+    project.seo?.metaDescription ||
+    project.seoDescription ||
+    `Explore ${project.title} in ${placeLabel}, Gurgaon. Check developer, configurations, project features, location and RERA details. Confirm current price and availability.`;
 
   const keywords = project.seo?.metaKeywords?.length
     ? project.seo.metaKeywords
@@ -420,17 +433,22 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
     ],
   };
 
+  // Only mark up questions that actually have a visible answer. A question
+  // with a blank answer used to emit an empty `acceptedAnswer`, which is
+  // invalid FAQPage markup and claims content the visitor cannot see.
+  const answeredFaqs = (project.faqs ?? []).filter((faq) => (faq.answer ?? '').trim().length > 0);
+
   const faqLd =
-    project.faqs && project.faqs.length > 0
+    answeredFaqs.length > 0
       ? {
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
-          mainEntity: project.faqs.map((faq) => ({
+          mainEntity: answeredFaqs.map((faq) => ({
             '@type': 'Question',
             name: faq.question,
             acceptedAnswer: {
               '@type': 'Answer',
-              text: faq.answer || '',
+              text: faq.answer as string,
             },
           })),
         }

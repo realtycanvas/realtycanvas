@@ -285,7 +285,16 @@ export default function ProjectDetailClient({
 
   const imageAltMap = project.seo?.imageAltMap ?? {};
   const defaultAlt = project.seo?.featuredImgAlt || project.title;
-  const primaryHeading = project.seo?.h1Tag || project.title;
+  // H1 pattern from the SEO brief (section 8): "[Project Name] in [Locality],
+  // Gurgaon". A per-project `seo.h1Tag` set in the admin always wins; this is
+  // only the fallback for projects that have none, which previously rendered a
+  // bare project name with no location intent.
+  const headingPlace = project.locality || project.city;
+  const primaryHeading =
+    project.seo?.h1Tag ||
+    (headingPlace && !project.title.toLowerCase().includes(headingPlace.toLowerCase())
+      ? `${project.title} in ${headingPlace}, Gurgaon`
+      : project.title);
   const normalizeImageSrc = (src: string) => {
     const trimmed = src.trim();
     if (!trimmed) return trimmed;

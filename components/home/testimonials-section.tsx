@@ -158,12 +158,15 @@ export default function TestimonialsSection() {
         {/* Heading */}
         <div className="text-center mb-8 sm:mb-10">
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900">
-            Real Stories from <span className="text-brand-primary">Happy Homeowners</span>
+            What Property Buyers Say About <span className="text-brand-primary">Realty Canvas</span>
           </h2>
+          {/* The previous copy claimed a "98% client satisfaction rate" and
+              "100% verified projects only". Both are unsupported absolutes that
+              the SEO brief forbids publishing, so they were removed rather than
+              restated. */}
           <p className="mt-3 sm:mt-4 text-sm sm:text-base text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            98% client satisfaction rate - as Gurgaon&apos;s trusted real estate advisors, we handle everything from
-            RERA compliance to possession.{' '}
-            <span className="text-brand-primary font-medium">100% verified projects only.</span>
+            Buyers and investors describe how Realty Canvas helped them compare projects in Gurgaon, understand
+            locations and work through the steps of a property decision.
           </p>
         </div>
 
