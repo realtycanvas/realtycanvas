@@ -86,15 +86,11 @@ export default function ContactPageClient() {
                 assist homebuyers, business owners and investors in exploring residential and commercial property
                 opportunities through project information, location insights and personalised guidance.
               </p>
-              <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
-                <span className="font-semibold text-gray-900 dark:text-white">
-                  Tell us what property you are looking for.
-                </span>{' '}
-                Call or email the team with your preferred location, budget and property type, or{' '}
-                <Link href="/projects" className="font-medium text-brand-primary hover:underline">
-                  browse Gurgaon property projects
-                </Link>{' '}
-                first.
+              {/* The brief supplies this call to action as a label for an enquiry form.
+                  There is no form on this page, so it sits as a line of text until the
+                  content team confirms where it belongs. */}
+              <p className="mb-6 font-semibold leading-relaxed text-gray-900 dark:text-white">
+                Tell us what property you are looking for.
               </p>
 
               {/* Contact Details */}

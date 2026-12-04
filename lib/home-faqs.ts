@@ -44,13 +44,8 @@ export const HOME_FAQS: HomeFaq[] = [
       'Realty Canvas can help you compare project and location information relevant to a property investment decision. Consider factors such as entry price, rental demand, vacancy, holding period, liquidity and total ownership costs. Returns and future appreciation are not guaranteed.',
   },
   {
-    question: 'Does Realty Canvas charge consultation fees?',
-    answer:
-      'Buyer consultation is free. Realty Canvas is compensated by the developer or channel-partner side of a transaction, and this does not add a charge to the price you pay. Ask your advisor to confirm the arrangement for your specific transaction in writing.',
-  },
-  {
     question: 'Where does Realty Canvas operate?',
     answer:
-      'Realty Canvas is based in Sector 67, Gurugram, Haryana. Its property search focus includes Gurgaon and selected NCR locations. Contact the team to confirm whether a specific location is currently covered.',
+      'Realty Canvas is based in Sector 67, Gurugram, Haryana. Its property search focus includes Gurgaon and selected NCR locations.',
   },
 ];
