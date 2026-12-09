@@ -19,7 +19,7 @@ const Footer = () => {
               <Link href="/" className="inline-block mb-6 no-underline hover:no-underline focus:no-underline">
                 <Image
                   src="/logo/logo-white.webp"
-                  alt="Reality Canvas"
+                  alt="Realty Canvas"
                   width={1200}
                   height={100}
                   className="w-64 h-18"
@@ -103,7 +103,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <Link
-                    href="/sitemap"
+                    href="/sitemap.xml"
                     className="text-gray-300 hover:text-white hover:translate-x-2 transition-all duration-200 block"
                   >
                     Sitemap

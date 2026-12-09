@@ -2,13 +2,13 @@
 // `/`, whose canonical resolves to the site root) and as the fallback for any
 // route that does not export its own `metadata`.
 //
-// Copy source: "Realty Canvas Page-wise SEO Content Replacement & Developer
-// Brief" (1 December 2026), section 2 - Homepage. Claims such as
-// "RERA-verified", "best prices" and "100% verified" were removed because the
-// brief forbids publishing them without a documented verification process.
+// Copy source: "Realty Canvas - SEO, AEO and GEO Implementation Pack"
+// (9 December 2026), section A row 1. Supersedes the 1 December 2026 brief.
+// Claims such as "RERA-verified", "best prices" and "100% verified" stay out:
+// both documents forbid publishing them without a documented process.
 const HOME_TITLE = 'Real Estate Consultant in Gurgaon | Realty Canvas';
 const HOME_DESCRIPTION =
-  'Explore residential and commercial properties in Gurgaon with Realty Canvas. Compare projects, understand locations and get personalised property guidance.';
+  'Compare residential and commercial projects in Gurgaon with Realty Canvas. Get project details, RERA information, location guidance and advisor support.';
 
 export const LAYOUT_METADATA = {
   metadataBase: new URL('https://www.realtycanvas.in'),
@@ -20,7 +20,7 @@ export const LAYOUT_METADATA = {
     description: HOME_DESCRIPTION,
     url: 'https://www.realtycanvas.in',
     siteName: 'Realty Canvas',
-    locale: 'en_US',
+    locale: 'en_IN',
     type: 'website',
     images: [
       {

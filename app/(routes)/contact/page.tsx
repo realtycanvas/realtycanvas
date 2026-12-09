@@ -70,19 +70,8 @@ export default function ContactPage() {
             addressRegion: 'Haryana',
             addressCountry: 'IN',
           },
-          // These hours mirror the ones shown on the page. Confirm with the
-          // business before relying on them; the SEO brief flags opening hours
-          // as a fact that must be verified before markup.
-          openingHoursSpecification: [
-            {
-              '@type': 'OpeningHoursSpecification',
-              dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-              opens: '09:00',
-              closes: '19:00',
-            },
-            { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday'], opens: '10:00', closes: '18:00' },
-            { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Sunday'], opens: '11:00', closes: '18:00' },
-          ],
+          // openingHoursSpecification is withheld until the client confirms the
+          // real hours in writing. Pack section B, item 10.
         }}
       />
       <JsonLd

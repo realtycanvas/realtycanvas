@@ -21,9 +21,9 @@ const FILTER_PARAMS = ['search', 'category', 'status', 'city', 'projectTag', 'ty
 // was removed: the brief forbids claiming verification without a repeatable
 // verification process and evidence.
 export const metadata: Metadata = {
-  title: 'Residential & Commercial Projects in Gurgaon | Realty Canvas',
+  title: 'Gurgaon Property Projects | Realty Canvas',
   description:
-    'Browse residential and commercial real estate projects in Gurgaon. Explore project locations, configurations and key details with Realty Canvas.',
+    'Browse residential and commercial projects in Gurgaon by sector, developer and type. Compare configurations, locations and RERA details with Realty Canvas.',
   keywords: [
     'real estate projects in Gurgaon',
     'residential projects Gurgaon',
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
     canonical: `${BASE_URL}/projects`,
   },
   openGraph: {
-    title: 'Residential & Commercial Projects in Gurgaon | Realty Canvas',
+    title: 'Gurgaon Property Projects | Realty Canvas',
     description:
-      'Browse residential and commercial real estate projects in Gurgaon. Explore project locations, configurations and key details with Realty Canvas.',
+      'Browse residential and commercial projects in Gurgaon by sector, developer and type. Compare configurations, locations and RERA details with Realty Canvas.',
     url: `${BASE_URL}/projects`,
     siteName: 'Realty Canvas',
     type: 'website',

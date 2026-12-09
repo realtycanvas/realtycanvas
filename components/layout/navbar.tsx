@@ -114,7 +114,7 @@ const Navbar = ({
           <Link href="/" className="flex items-center no-underline hover:no-underline focus:no-underline">
             <Image
               src={showSolidNav ? logoDarkSrc : logoLightSrc}
-              alt="Reality Canvas"
+              alt="Realty Canvas"
               width={1200}
               height={100}
               className={`w-auto -ml-4 sm:-ml-2 max-w-32 sm:max-w-40 h-16 object-contain ${showSolidNav ? '' : ''}`}

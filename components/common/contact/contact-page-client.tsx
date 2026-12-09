@@ -1,6 +1,6 @@
 'use client';
 
-import { PhoneIcon, EnvelopeIcon, MapPinIcon, ClockIcon, BuildingOfficeIcon } from '@heroicons/react/24/outline';
+import { PhoneIcon, EnvelopeIcon, MapPinIcon, BuildingOfficeIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 
@@ -120,17 +120,10 @@ export default function ContactPageClient() {
                   </div>
                 </div>
 
-                <div className="flex items-start space-x-3">
-                  <ClockIcon className="w-5 h-5 text-brand-primary shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white">Business Hours</h3>
-                    <div className="text-gray-600 dark:text-gray-300">
-                      <p>Monday - Friday: 9:00 AM - 7:00 PM</p>
-                      <p>Saturday: 10:00 AM - 6:00 PM</p>
-                      <p>Sunday: 11:00 AM - 6:00 PM</p>
-                    </div>
-                  </div>
-                </div>
+                {/* Business hours are withheld until the client confirms them in
+                    writing. Pack section B, item 10. Restore this block, and the
+                    openingHoursSpecification in app/(routes)/contact/page.tsx,
+                    once the real hours are supplied. */}
                 <div className="flex items-start space-x-3">
                   <MapPinIcon className="w-6 h-6 text-brand-primary shrink-0 mt-0.5" />
                   <div>

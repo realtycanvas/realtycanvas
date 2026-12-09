@@ -72,8 +72,8 @@ export default function AboutStory() {
 
             <div className="space-y-6 text-gray-600 dark:text-gray-300 leading-relaxed">
               <p>
-                Since 2017, Realty Canvas has focused on helping clients navigate property decisions with clearer
-                information and personalised assistance. Real estate choices involve more than selecting a building:
+                Realty Canvas focuses on helping clients navigate property decisions with clearer information and
+                personalised assistance. Real estate choices involve more than selecting a building:
                 location, developer track record, project documentation, total cost, connectivity and the buyer&apos;s
                 long-term requirements all matter.
               </p>

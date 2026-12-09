@@ -354,7 +354,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title,
       description,
       url: projectUrl,
-      siteName: 'RealtyCanvas',
+      siteName: 'Realty Canvas',
       images: [
         {
           url: ogImage,
