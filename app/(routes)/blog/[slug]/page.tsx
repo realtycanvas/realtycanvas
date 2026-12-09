@@ -1,9 +1,10 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { PortableText } from '@portabletext/react';
+import { PortableText, type PortableTextComponents } from '@portabletext/react';
 import { Calendar, Clock, User, ArrowLeft, Share2, BookOpen } from 'lucide-react';
 import { getBlogPostBySlug, getRelatedBlogPosts } from '@/lib/sanity/queries';
+import type { BlogFaq } from '@/lib/sanity/types';
 import { urlFor } from '@/lib/sanity/client';
 import ShareButton from '@/components/common/blog/share-button';
 import Breadcrumb from '@/components/ui/breadcrumb';
@@ -34,10 +35,17 @@ function extractYouTubeId(url?: string): string | null {
   return null;
 }
 
+/** The custom Sanity block types this page renders. */
+type ImageBlock = { alt?: string; caption?: string };
+type CodeBlock = { language?: string; code?: string };
+type TableBlock = { rows?: { cells?: string[] }[] };
+type ProjectSnapshotBlock = { title?: string; jsonData?: string };
+type SnapshotRow = { field?: string; details?: string };
+
 // Custom components for PortableText
-const portableTextComponents = {
+const portableTextComponents: PortableTextComponents = {
   types: {
-    image: ({ value }: any) => (
+    image: ({ value }: { value: ImageBlock }) => (
       <div className="my-4 sm:my-8">
         <img
           src={urlFor(value).width(800).url()}
@@ -49,22 +57,22 @@ const portableTextComponents = {
         )}
       </div>
     ),
-    code: ({ value }: any) => (
+    code: ({ value }: { value: CodeBlock }) => (
       <div className="my-3 sm:my-6 max-w-full overflow-x-auto">
         <pre className="bg-gray-900 text-gray-100 p-3 sm:p-4 rounded-lg min-w-0">
           <code className={`language-${value.language || 'text'}`}>{value.code}</code>
         </pre>
       </div>
     ),
-    table: ({ value }: any) => {
+    table: ({ value }: { value: TableBlock }) => {
       const rows = value.rows || [];
       return (
         <div className="my-4 sm:my-8 overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700 border border-gray-200 dark:border-gray-700 rounded-lg">
             <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
-              {rows.map((row: any, rowIndex: number) => (
+              {rows.map((row, rowIndex) => (
                 <tr key={rowIndex} className={rowIndex === 0 ? 'bg-gray-50 dark:bg-gray-900' : ''}>
-                  {row.cells.map((cell: string, cellIndex: number) => {
+                  {(row.cells ?? []).map((cell: string, cellIndex: number) => {
                     const CellTag = rowIndex === 0 ? 'th' : 'td';
                     return (
                       <CellTag
@@ -86,9 +94,9 @@ const portableTextComponents = {
         </div>
       );
     },
-    projectSnapshot: ({ value }: any) => {
+    projectSnapshot: ({ value }: { value: ProjectSnapshotBlock }) => {
       const title = value.title || 'Project Snapshot';
-      let rows: any[] = [];
+      let rows: SnapshotRow[] = [];
 
       // Parse JSON data
       try {
@@ -112,7 +120,7 @@ const portableTextComponents = {
           <div className="overflow-x-auto rounded border border-gray-200 dark:border-gray-700 shadow-sm">
             <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
               <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
-                {rows.map((row: any, index: number) => (
+                {rows.map((row, index) => (
                   <tr key={index} className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
                     <td className="px-3 sm:px-6 py-2 sm:py-4 text-sm font-medium text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-800/50 w-1/3 border-r border-gray-200 dark:border-gray-700">
                       {row.field}
@@ -130,25 +138,25 @@ const portableTextComponents = {
     },
   },
   block: {
-    h2: ({ children }: any) => (
+    h2: ({ children }) => (
       <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-5 sm:mt-8 mb-3 sm:mb-4">
         {children}
       </h2>
     ),
-    h3: ({ children }: any) => (
+    h3: ({ children }) => (
       <h3 className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mt-4 sm:mt-6 mb-2 sm:mb-3">
         {children}
       </h3>
     ),
-    normal: ({ children }: any) => <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">{children}</p>,
-    blockquote: ({ children }: any) => (
+    normal: ({ children }) => <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">{children}</p>,
+    blockquote: ({ children }) => (
       <blockquote className="border-l-4 border-brand-primary pl-4 sm:pl-6 py-2 my-4 sm:my-6 bg-gray-50 dark:bg-gray-800 rounded-r-lg">
         <div className="text-gray-800 dark:text-gray-200 italic">{children}</div>
       </blockquote>
     ),
   },
   marks: {
-    link: ({ children, value }: any) => (
+    link: ({ children, value }) => (
       <Link
         href={value.href}
         target="_blank"
@@ -158,13 +166,13 @@ const portableTextComponents = {
         {children}
       </Link>
     ),
-    strong: ({ children }: any) => <strong className="font-semibold text-gray-900 dark:text-white">{children}</strong>,
+    strong: ({ children }) => <strong className="font-semibold text-gray-900 dark:text-white">{children}</strong>,
   },
   list: {
-    bullet: ({ children }: any) => (
+    bullet: ({ children }) => (
       <ul className="list-disc list-inside space-y-2 mb-4 text-gray-700 dark:text-gray-300">{children}</ul>
     ),
-    number: ({ children }: any) => (
+    number: ({ children }) => (
       <ol className="list-decimal list-inside space-y-2 mb-4 text-gray-700 dark:text-gray-300">{children}</ol>
     ),
   },
@@ -266,14 +274,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   };
 
   // Parse FAQs from JSON or legacy array format
-  let faqItems: any[] = [];
+  let faqItems: BlogFaq[] = [];
   try {
-    if ((post as any).faqsJson) {
-      faqItems = JSON.parse((post as any).faqsJson);
-    } else if (Array.isArray((post as any).faqs)) {
-      faqItems = (post as any).faqs;
+    if (post.faqsJson) {
+      faqItems = JSON.parse(post.faqsJson) as BlogFaq[];
+    } else if (Array.isArray(post.faqs)) {
+      faqItems = post.faqs;
     }
-    faqItems = faqItems.filter((faq: any) => faq && faq.question && faq.answer);
+    faqItems = faqItems.filter((faq) => faq && faq.question && faq.answer);
   } catch (e) {
     console.error('Failed to parse FAQs:', e);
     faqItems = [];
@@ -284,7 +292,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       ? {
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
-          mainEntity: faqItems.map((faq: any) => ({
+          mainEntity: faqItems.map((faq) => ({
             '@type': 'Question',
             name: faq.question,
             acceptedAnswer: {
@@ -429,7 +437,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <section className="mt-8 sm:mt-12 space-y-4">
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Frequently Asked Questions</h2>
                 <div className="space-y-4">
-                  {faqItems.map((faq: any, index: number) => (
+                  {faqItems.map((faq, index) => (
                     <div
                       key={faq._key || faq.question || index}
                       className="border border-gray-200 dark:border-gray-700 rounded p-4 bg-gray-50 dark:bg-gray-800"

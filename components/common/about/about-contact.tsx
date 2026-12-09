@@ -7,7 +7,7 @@ export default function AboutContact() {
             Contact{' '}
             <span className="bg-linear-to-r from-brand-primary to-brand-primary bg-clip-text text-transparent">Us</span>
           </h2>
-          <p className="text-gray-600 dark:text-gray-300 mt-4">We're here to help you every step of the way.</p>
+          <p className="text-gray-600 dark:text-gray-300 mt-4">We&rsquo;re here to help you every step of the way.</p>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">

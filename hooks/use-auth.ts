@@ -48,6 +48,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data on mount; the loader flips its own loading flag. Replace with TanStack Query per CLAUDE.md.
     refreshUser();
   }, [refreshUser]);
 

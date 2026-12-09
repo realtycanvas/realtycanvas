@@ -1,11 +1,20 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
+import { motion, useMotionValue, useTransform, AnimatePresence, type PanInfo } from 'framer-motion';
 import { Play, Mic, Headphones, Clock, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-const podcastEpisodes = [
+type PodcastEpisode = {
+  id: number;
+  episode: number;
+  title: string;
+  videoId: string;
+  duration: string;
+  date: string;
+};
+
+const podcastEpisodes: PodcastEpisode[] = [
   {
     id: 1,
     episode: 25,
@@ -218,7 +227,7 @@ export default function PodcastSection() {
   );
 }
 
-function Card({ data, index, onRemove }: { data: any; index: number; onRemove: () => void }) {
+function Card({ data, index, onRemove }: { data: PodcastEpisode; index: number; onRemove: () => void }) {
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-200, 200], [-18, 18]);
   const opacity = useTransform(x, [-200, -100, 0, 100, 200], [0, 1, 1, 1, 0]);
@@ -236,7 +245,7 @@ function Card({ data, index, onRemove }: { data: any; index: number; onRemove: (
   // Only the top card (index 0) is draggable
   const isFront = index === 0;
 
-  const handleDragEnd = (_: any, info: any) => {
+  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
     if (Math.abs(info.offset.x) > 100) {
       onRemove();
     }

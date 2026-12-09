@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { BlogPostPreview } from '@/lib/sanity/types';
 import InfiniteScroll from '@/components/ui/infinite-scroll';
 import BlogPostCard from './blog-post-card';
@@ -20,14 +20,6 @@ export default function BlogListInfinite({ initialPosts, totalCount, pageSize, s
   const [loading, setLoading] = useState(false);
   const [hasMore, setHasMore] = useState(initialPosts.length < totalCount);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const uniquePosts = Array.from(new Map(initialPosts.map((post) => [post._id, post])).values());
-    setPosts(uniquePosts);
-    setOffset(uniquePosts.length);
-    setHasMore(uniquePosts.length < totalCount);
-    setError(null);
-  }, [initialPosts, totalCount, searchQuery]);
 
   const loadMore = useCallback(async () => {
     if (loading || !hasMore) {

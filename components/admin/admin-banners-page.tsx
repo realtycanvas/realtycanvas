@@ -60,6 +60,7 @@ export default function AdminBannersPage() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data on mount; the loader flips its own loading flag. Replace with TanStack Query per CLAUDE.md.
     load();
   }, [load]);
 

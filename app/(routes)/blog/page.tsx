@@ -165,13 +165,16 @@ export default async function BlogPage({
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No Posts Yet</h3>
                 <p className="text-gray-600 dark:text-gray-400">
-                  We're working on bringing you amazing content. Check back soon!
+                  We&rsquo;re working on bringing you amazing content. Check back soon!
                 </p>
               </div>
             </div>
           ) : (
             <>
               <BlogListInfinite
+                // Remounts when the search changes, which resets the loaded
+                // pages without an effect that re-syncs props into state.
+                key={searchQuery || 'all'}
                 initialPosts={posts}
                 totalCount={safeTotal}
                 pageSize={pageSize}

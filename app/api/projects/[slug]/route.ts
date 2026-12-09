@@ -346,9 +346,10 @@ export async function PUT(request: NextRequest, { params }: Props) {
     revalidatePath(`/projects/${project.slug}`);
     revalidateTag(PROJECTS_TAG, 'default');
     return NextResponse.json(project);
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Project update error:', error);
-    const msg = error?.message || error?.meta?.cause || 'Failed to update project';
+    const detail = error as { message?: string; meta?: { cause?: string } } | null;
+    const msg = detail?.message || detail?.meta?.cause || 'Failed to update project';
     return NextResponse.json({ error: msg }, { status: 500 });
   }
 }

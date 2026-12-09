@@ -71,7 +71,7 @@ export default function InfiniteScroll({
       {/* End of results indicator */}
       {!hasMore && !loading && (
         <div className="text-center py-8">
-          <p className="text-gray-500 dark:text-gray-400 text-sm">You've reached the end of the results</p>
+          <p className="text-gray-500 dark:text-gray-400 text-sm">You&rsquo;ve reached the end of the results</p>
         </div>
       )}
     </>

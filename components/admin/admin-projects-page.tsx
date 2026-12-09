@@ -109,6 +109,7 @@ export default function AdminProjectsPage() {
   );
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data on mount; the loader flips its own loading flag. Replace with TanStack Query per CLAUDE.md.
     loadProjects(page, searchQuery);
   }, [loadProjects, page, searchQuery]);
 

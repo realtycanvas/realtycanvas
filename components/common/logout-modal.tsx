@@ -23,7 +23,7 @@ export function LogoutModal({ isOpen, onClose, onConfirm, isLoading }: LogoutMod
           <div className="p-6">
             <h2 className="text-lg font-semibold text-gray-900 mb-2">Confirm Logout</h2>
             <p className="text-gray-600 mb-6">
-              Are you sure you want to log out? You'll need to sign in again to access your account.
+              Are you sure you want to log out? You&rsquo;ll need to sign in again to access your account.
             </p>
 
             <div className="flex gap-3">

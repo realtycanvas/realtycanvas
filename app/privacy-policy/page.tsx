@@ -26,7 +26,7 @@ export default function PrivacyPolicyPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-gray-800 dark:text-gray-200">
           <div className="space-y-8">
             <p>
-              Realty Canvas ("we", "our", "us") is committed to protecting your privacy. This Privacy Policy explains
+              Realty Canvas (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;us&rdquo;) is committed to protecting your privacy. This Privacy Policy explains
               what information we collect, how we use it, and the choices you have.
             </p>
 

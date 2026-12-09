@@ -57,10 +57,15 @@ export interface BlogPost {
     metaTitle?: string;
     metaDescription?: string;
   };
-  faqs?: {
-    question: string;
-    answer: string;
-  }[];
+  faqs?: BlogFaq[];
+  /** Newer posts store their FAQs as a JSON string instead of an array. */
+  faqsJson?: string;
+}
+
+export interface BlogFaq {
+  _key?: string;
+  question: string;
+  answer: string;
 }
 
 export interface BlogPostPreview {

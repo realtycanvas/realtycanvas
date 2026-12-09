@@ -361,7 +361,7 @@ export async function getAllBlogPosts(limit = 10, offset = 0, search?: string): 
 
 export async function getBlogPostCount(search?: string): Promise<number> {
   if (isDevelopmentMode) {
-    let posts = [...mockBlogPosts];
+    const posts = [...mockBlogPosts];
     if (!search || search.trim().length === 0) {
       return posts.length;
     }

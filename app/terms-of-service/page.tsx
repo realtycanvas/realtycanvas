@@ -25,7 +25,7 @@ export default function TermsOfServicePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-gray-800 dark:text-gray-200">
           <div className="space-y-8">
             <p>
-              These Terms of Service ("Terms") govern your access to and use of the Realty Canvas website, content, and
+              These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of the Realty Canvas website, content, and
               services. By using our site, you agree to these Terms.
             </p>
 

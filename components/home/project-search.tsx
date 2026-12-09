@@ -167,6 +167,9 @@ export default function ProjectSearchBar({ onSearch, className = '', compact = f
   const [suggestions, setSuggestions] = useState<ProjectSuggestion[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [isFetching, setIsFetching] = useState(false);
+  // Too short a query has no suggestions to show, so hide the dropdown here
+  // rather than clearing the fetched list from the effect below.
+  const suggestionsVisible = showSuggestions && searchQuery.trim().length >= 2;
   const suggestionRef = useRef<HTMLDivElement>(null);
   const suggestionLimit = 50;
 
@@ -191,11 +194,7 @@ export default function ProjectSearchBar({ onSearch, className = '', compact = f
 
   useEffect(() => {
     if (compact) return;
-    if (searchQuery.trim().length < 2) {
-      setSuggestions([]);
-      setShowSuggestions(false);
-      return;
-    }
+    if (searchQuery.trim().length < 2) return;
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
@@ -347,7 +346,7 @@ export default function ProjectSearchBar({ onSearch, className = '', compact = f
             placeholder="Search by project name, location, or developer..."
             className="w-full h-10 px-3 rounded border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#FBB70F] bg-white text-sm"
           />
-          {showSuggestions ? (
+          {suggestionsVisible ? (
             <div className="absolute z-50 w-full mt-2 bg-white border border-gray-200 rounded shadow-xl overflow-hidden max-h-96 overflow-y-auto">
               {suggestions.length > 0 ? (
                 suggestions.map((item) => (

@@ -63,6 +63,7 @@ export default function TableOfContents({ embedded = false }: Props = {}) {
       });
     });
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- headings are read from the rendered DOM, which only exists after paint
     setHeadings(items);
 
     // Setup intersection observer for active state
