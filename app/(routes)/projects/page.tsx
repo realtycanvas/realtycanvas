@@ -40,6 +40,7 @@ export const metadata: Metadata = {
       'Browse residential and commercial projects in Gurgaon by sector, developer and type. Compare configurations, locations and RERA details with Realty Canvas.',
     url: `${BASE_URL}/projects`,
     siteName: 'Realty Canvas',
+    locale: 'en_IN',
     type: 'website',
   },
 };

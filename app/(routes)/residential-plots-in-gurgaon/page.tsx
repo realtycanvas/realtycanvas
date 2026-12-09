@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     description: PLOTS_DESCRIPTION,
     url: PLOTS_URL,
     siteName: 'Realty Canvas',
+    locale: 'en_IN',
     type: 'website',
   },
 };
