@@ -11,7 +11,7 @@ import LeadModal from '../common/lead-modal';
 import { ClipboardDocumentIcon } from '@heroicons/react/24/outline';
 import EnquirySection from '../home/enquiry-section';
 import ViewAllLink from '../ui/view-all-link';
-import { buildProjectSummary } from './project-summary';
+import { buildProjectSummary, towerLabel } from './project-summary';
 
 // ─── Types (unchanged) ─────────────────────────────────────────────────────────
 
@@ -298,17 +298,20 @@ export default function ProjectDetailClient({
       : project.title);
   // Answer-first summary for AI assistants and for readers who only read the
   // top of the page. Pack section F.2.
-  const answerSummary = buildProjectSummary({
+  const summaryInput = {
     title: project.title,
     category: project.category,
     status: project.status,
     locality: project.locality,
     city: project.city,
     developerName: project.developerName,
+    description: project.description,
+    highlightLabels: project.highlights.map((highlight) => highlight.label),
     landArea: project.landArea,
     numberOfTowers: project.numberOfTowers,
     reraId: project.reraId,
-  });
+  };
+  const answerSummary = buildProjectSummary(summaryInput);
   const normalizeImageSrc = (src: string) => {
     const trimmed = src.trim();
     if (!trimmed) return trimmed;
@@ -875,7 +878,14 @@ export default function ProjectDetailClient({
                 <div className="flex flex-wrap justify-around p-3 sm:p-4 gap-2 sm:gap-3">
                   {[
                     { label: 'Land Area', value: project.landArea },
-                    { label: 'Towers', value: project.numberOfTowers },
+                    {
+                      // Capitalised for the stat label: "Towers", or
+                      // "Low-rise blocks" where that is what they are.
+                      label: project.numberOfTowers
+                        ? towerLabel(summaryInput, project.numberOfTowers).replace(/^./, (c) => c.toUpperCase())
+                        : 'Towers',
+                      value: project.numberOfTowers,
+                    },
                     { label: 'Apartments', value: project.numberOfApartments },
                     { label: 'Floors', value: project.numberOfFloors },
                     { label: 'Total Units', value: project.totalUnits },

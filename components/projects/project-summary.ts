@@ -20,10 +20,32 @@ export type ProjectSummaryInput = {
   locality: string | null;
   city: string | null;
   developerName: string | null;
+  description?: string | null;
+  highlightLabels?: string[];
   landArea: string | null;
   numberOfTowers: number | null;
   reraId: string | null;
 };
+
+const LOW_RISE = /low[\s-]?rise|independent floor|builder floor/i;
+
+/**
+ * "Towers" is wrong for a low-rise development. Adani Samsara Ivana, for one,
+ * stores 65 in `numberOfTowers`, but its 260 homes are 4 independent floors in
+ * each of 65 low-rise blocks - "65 towers" on 7.5 acres reads as an error. The
+ * count is right; only the noun is wrong, so it is taken from the project's own
+ * description and highlights rather than assumed.
+ */
+export function isLowRise(project: Pick<ProjectSummaryInput, 'description' | 'highlightLabels'>) {
+  if (LOW_RISE.test(project.description ?? '')) return true;
+  return (project.highlightLabels ?? []).some((label) => LOW_RISE.test(label ?? ''));
+}
+
+/** Label for `numberOfTowers`, singular or plural, for this kind of project. */
+export function towerLabel(project: ProjectSummaryInput, count: number) {
+  const noun = isLowRise(project) ? 'low-rise block' : 'tower';
+  return count === 1 ? noun : `${noun}s`;
+}
 
 const STATUS_WORDS: Record<string, string> = {
   READY: 'ready-to-move',
@@ -134,7 +156,7 @@ export function buildProjectSummary(project: ProjectSummaryInput): string | null
   const landArea = project.landArea?.trim();
   if (landArea) scale.push(`spread across ${landArea}`);
   if (project.numberOfTowers && project.numberOfTowers > 0) {
-    scale.push(`${project.numberOfTowers} ${project.numberOfTowers === 1 ? 'tower' : 'towers'}`);
+    scale.push(`${project.numberOfTowers} ${towerLabel(project, project.numberOfTowers)}`);
   }
 
   const parts = [first];
