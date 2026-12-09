@@ -196,6 +196,7 @@ const mockBlogPosts: BlogPost[] = [
 // GROQ queries for Sanity
 const BLOG_POST_FIELDS = `
   _id,
+  _updatedAt,
   title,
   slug,
   author->{

@@ -38,6 +38,8 @@ export interface Category {
 
 export interface BlogPost {
   _id: string;
+  /** Sanity's own last-modified timestamp, published as Article dateModified. */
+  _updatedAt?: string;
   title: string;
   slug: {
     current: string;

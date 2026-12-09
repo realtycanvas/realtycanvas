@@ -1,6 +1,7 @@
 'use client';
 
 import { PhoneIcon, EnvelopeIcon, MapPinIcon, BuildingOfficeIcon } from '@heroicons/react/24/outline';
+import LeadForm from '@/components/home/lead-form';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 
@@ -138,6 +139,25 @@ export default function ContactPageClient() {
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* Enquiry form. The pack (section B, item 8) asks for the form that
+                already serves the homepage and every project page to be reused
+                here, under the phone / email / address block, so the Contact page
+                captures leads and gives crawlers a clear action. */}
+            <div className="bg-white dark:bg-gray-800 rounded p-8 shadow border border-gray-200 dark:border-gray-700">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                Speak to a Realty Canvas advisor
+              </h2>
+              <p className="text-gray-600 dark:text-gray-300 mb-6">
+                Share your property type, preferred location, budget and purchase timeline, and an advisor will get back
+                to you with relevant options.
+              </p>
+              <LeadForm
+                showCancelButton={false}
+                submitLabel="Request a Call Back"
+                defaultValues={{ sourcePath: '/contact' }}
+              />
             </div>
 
             {/* Services */}

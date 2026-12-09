@@ -11,6 +11,7 @@ import LeadModal from '../common/lead-modal';
 import { ClipboardDocumentIcon } from '@heroicons/react/24/outline';
 import EnquirySection from '../home/enquiry-section';
 import ViewAllLink from '../ui/view-all-link';
+import { buildProjectSummary } from './project-summary';
 
 // ─── Types (unchanged) ─────────────────────────────────────────────────────────
 
@@ -295,6 +296,19 @@ export default function ProjectDetailClient({
     (headingPlace && !project.title.toLowerCase().includes(headingPlace.toLowerCase())
       ? `${project.title} in ${headingPlace}, Gurgaon`
       : project.title);
+  // Answer-first summary for AI assistants and for readers who only read the
+  // top of the page. Pack section F.2.
+  const answerSummary = buildProjectSummary({
+    title: project.title,
+    category: project.category,
+    status: project.status,
+    locality: project.locality,
+    city: project.city,
+    developerName: project.developerName,
+    landArea: project.landArea,
+    numberOfTowers: project.numberOfTowers,
+    reraId: project.reraId,
+  });
   const normalizeImageSrc = (src: string) => {
     const trimmed = src.trim();
     if (!trimmed) return trimmed;
@@ -496,6 +510,10 @@ export default function ProjectDetailClient({
                   {[project.address, project.locality, project.city, project.state].filter(Boolean).join(', ')}
                 </span>
               </p>
+
+              {answerSummary && (
+                <p className="mt-3 text-sm sm:text-base text-gray-700 leading-relaxed">{answerSummary}</p>
+              )}
             </div>
 
             {/* Short Description */}

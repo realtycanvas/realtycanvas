@@ -218,6 +218,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     description: post.excerpt,
     image: imageUrl ? [imageUrl] : undefined,
     datePublished: post.publishedAt,
+    dateModified: post._updatedAt || post.publishedAt,
     author: {
       '@type': 'Person',
       name: post.author?.name || 'Realty Canvas Team',
