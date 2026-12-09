@@ -3,6 +3,11 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
+  // Set by `next upgrade --agent=security`: it records that security-only
+  // upgrades of Next.js may be applied by an agent.
+  experimental: {
+    agentUpgrade: 'security',
+  },
   async rewrites() {
     return [
       { source: '/logo-white.webp', destination: '/logo/logo-white.webp' },

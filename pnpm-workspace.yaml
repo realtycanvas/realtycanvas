@@ -1,10 +1,35 @@
+# pnpm 11 asks for a yes or no per dependency with an install script, and
+# fails the install while any answer is the placeholder text it writes here.
+# All of these are already ignored today - pnpm 10 only warned - and the site
+# builds and runs that way, so the answers keep the current behaviour. Prisma
+# still generates its client from the `postinstall` script in package.json.
 allowBuilds:
-  '@prisma/engines': set this to true or false
-  esbuild: set this to true or false
-  msw: set this to true or false
-  prisma: set this to true or false
-  sharp: set this to true or false
-  unrs-resolver: set this to true or false
+  '@prisma/engines': false
+  esbuild: false
+  msw: false
+  prisma: false
+  sharp: false
+  unrs-resolver: false
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+# Security pins, kept identical to the `pnpm.overrides` field in
+# package.json: pnpm 11 reads them here, the pnpm 10 on the VPS reads
+# them there. Change both together.
+overrides:
+  hono: 4.12.7
+  '@hono/node-server': '>=1.19.10'
+  lodash: '>=4.18.0'
+  lodash-es: '>=4.18.0'
+  flatted: '>=3.4.2'
+  'undici@<6.24.0': 6.24.0
+  'undici@>=7.0.0 <7.24.0': 7.24.0
+  effect: '>=3.20.0'
+  'picomatch@<2.3.2': 2.3.2
+  'picomatch@>=4.0.0 <4.0.4': 4.0.4
+  path-to-regexp: '>=8.4.0'
+  smol-toml: '>=1.6.1'
+  'brace-expansion@<1.1.13': 1.1.13
+  'brace-expansion@>=2.0.0 <2.0.3': 2.0.3
+  'brace-expansion@>=4.0.0 <5.0.5': 5.0.5
+  'yaml@>=2.0.0 <2.8.3': 2.8.3
