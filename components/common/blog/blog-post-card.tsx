@@ -31,7 +31,7 @@ export default function BlogPostCard({ post, index = 0 }: BlogPostCardProps) {
     >
       <Link href={`/blog/${slugValue}`} className="block h-full">
         {/* Image */}
-        <div className="relative h-48 overflow-hidden bg-gray-100 dark:bg-gray-700">
+        <div className="relative aspect-[16/9] overflow-hidden bg-gray-100 dark:bg-gray-700">
           {imageUrl ? (
             <>
               <Image

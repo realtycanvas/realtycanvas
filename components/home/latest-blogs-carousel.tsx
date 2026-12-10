@@ -52,7 +52,7 @@ export default function LatestBlogsCarousel({ posts }: { posts: BlogPostPreview[
         {posts.map((post, index) => (
           <div
             key={post._id}
-            className="snap-start shrink-0 w-[85%] md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] self-stretch"
+            className="snap-start shrink-0 w-[85%] md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] self-stretch"
           >
             <BlogPostCard post={post} index={index} />
           </div>
